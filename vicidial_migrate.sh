@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# vicidial_migrate.sh  (v2)
+# vicidial_migrate.sh  (v3)
 #
 # Single-script migration: run FROM THE NEW SERVER. It uses the SSH credentials
 # in /root/.env to pull data from the OLD Vicidial server and restore it here.
@@ -42,6 +42,7 @@
 #   - auto-install missing dependencies (putty/putty-tools, sshpass, etc.)
 #     with --no-install-deps to disable
 #   - schema catch-up 1748 -> 1749 (custom_six..custom_ten on campaigns/ingroups)
+#   - read asterisk_version reliably while Asterisk is stopped ("asterisk -V" fallback)
 #
 # Changelog v2:
 #   - auto-quiet remote shell for scp/rsync (stdout banner corrupted transfers)
@@ -528,8 +529,16 @@ if [ "$OLD_IP" != "$NEW_IP" ]; then
     || warn "ADMIN_update_server_ip.pl did not report completion after $attempt attempt(s) (see $IPLOG)"
 fi
 
-ASTVER="$(asterisk -rx 'core show version' 2>/dev/null | awk '{print $2}' || true)"
-[ -n "$ASTVER" ] || ASTVER="18.21.0-vici"
+# Asterisk is stopped at this point, so "core show version" usually fails.
+# Fall back to "asterisk -V", which works without a running daemon.
+detect_asterisk_version() {
+  local v=""
+  v="$(asterisk -rx 'core show version' 2>/dev/null | awk 'NR==1{print $2}' || true)"
+  [ -n "$v" ] || v="$(asterisk -V 2>/dev/null | awk 'NR==1{print $2}' || true)"
+  [ -n "$v" ] || v="18.21.0-vici"
+  printf '%s' "$v"
+}
+ASTVER="$(detect_asterisk_version)"
 
 sql_try() {
   local q="$1" what="$2"

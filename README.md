@@ -363,7 +363,7 @@ ENV_FILE=/root/test.env BACKUP_ROOT=/data/backups ./vicidial_migrate.sh --dry-ru
 
 The script updates the migrated database so it no longer points at the old server:
 
-- **`servers`** — `server_ip` (via `ADMIN_update_server_ip.pl`), `alt_server_ip = <new host>`, `recording_web_link = 'ALT_IP'`, `web_socket_url = wss://<new host>:8089/ws`, `asterisk_version`, `rebuild_conf_files = 'Y'`.
+- **`servers`** — `server_ip` (via `ADMIN_update_server_ip.pl`), `alt_server_ip = <new host>`, `recording_web_link = 'ALT_IP'`, `web_socket_url = wss://<new host>:8089/ws`, `asterisk_version` (detected from `asterisk -V`, with `core show version` tried first and `18.21.0-vici` as the last-resort default), `rebuild_conf_files = 'Y'`.
 - **`system_settings`** — `sounds_web_server = https://<new host>`.
 - **`vicidial_conf_templates`, `vicidial_webservers`, `vicidial_urls`, `vicidial_api_urls`, `vicidial_api_urls_archive`** — old hostname replaced with the new hostname.
 - **`vicidial_inbound_caller_codes`** — `server_ip` old → new.

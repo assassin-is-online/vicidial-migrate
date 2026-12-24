@@ -1,0 +1,25 @@
+# --- Secrets: never commit real credentials or keys -------------------------
+.env
+*.env
+!.env.example
+*.ppk
+*.pem
+*.key
+*.ppk2
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+authorized_keys
+known_hosts
+
+# --- Local artifacts, backups and logs --------------------------------------
+backups/
+*.log
+*.sql
+*.sql.gz
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+pre_migrate_*/

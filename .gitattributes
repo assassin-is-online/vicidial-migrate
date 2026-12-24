@@ -1,0 +1,8 @@
+# Normalize line endings to LF so the script runs cleanly on Linux.
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.md   text eol=lf
+*.example text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
